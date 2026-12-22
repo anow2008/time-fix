@@ -4,6 +4,8 @@ from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Screens.InputBox import InputBox
 from Components.Input import Input
+from Components.Pixmap import LoadPixmap
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 import os, time
 
 ANCHOR = "/tmp/timeguard.anchor"
@@ -105,5 +107,14 @@ def main(session, **kwargs):
     session.openWithCallback(lambda ch: choice_cb(session, ch), ChoiceBox, title="TimeFix", list=items)
 
 def Plugins(**kwargs):
-    return [PluginDescriptor(name="TimeFix", description="Fix date and time",
-            where=PluginDescriptor.WHERE_PLUGINMENU, fnc=main)]
+    icon_path = resolveFilename(SCOPE_PLUGINS, "Extensions/TimeFix/plugin.png")
+    icon = LoadPixmap(icon_path) if os.path.exists(icon_path) else None
+    desc = {
+        "name": "TimeFix",
+        "description": "Fix date and time",
+        "where": PluginDescriptor.WHERE_PLUGINMENU,
+        "fnc": main,
+    }
+    if icon:
+        desc["icon"] = icon
+    return [PluginDescriptor(**desc)]
