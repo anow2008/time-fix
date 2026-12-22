@@ -13,6 +13,9 @@ GUARD_SCRIPT = "/tmp/timeguard_run.sh"
 def sh(c):
     return os.popen(c + " 2>&1").read().strip()
 
+def cleanup_old_timeguard():
+    os.system("/etc/init.d/timeguard stop 2>/dev/null; killall timeguard.sh 2>/dev/null; rm -f /etc/rc3.d/S13timeguard /etc/init.d/timeguard /usr/bin/timeguard.sh")
+
 def start_guard_loop():
     os.system("killall timeguard_run.sh 2>/dev/null")
     script = """#!/bin/sh
@@ -42,6 +45,8 @@ done
 def apply_time(epoch):
     epoch = int(epoch)
     out = []
+    cleanup_old_timeguard()
+    out.append("old timeguard removed")
     sh("date -s @%d" % epoch)
     up = sh("cut -d. -f1 /proc/uptime")
     open(ANCHOR, "w").write("%d %s\n" % (epoch, up))
