@@ -128,5 +128,6 @@ def Plugins(**kwargs):
         name="TimeFix",
         description="Set date and time manually",
         where=PluginDescriptor.WHERE_PLUGINMENU,
+        icon="plugin.png",
         fnc=main,
     )]
